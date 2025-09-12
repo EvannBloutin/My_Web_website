@@ -1,0 +1,13 @@
+<main class="grid grid-cols-1 mt-[60px] mx-10">
+  <div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Users</h1>
+  </div>
+
+  <.live_component
+    module={EpinardWeb.UserLive.FormComponent}
+    id="user-form"
+    action={@action}
+    user={@user}
+    scope={@scope}
+  />
+</main>

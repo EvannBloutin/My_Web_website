@@ -1,0 +1,75 @@
+<div class="p-8">
+  <h1 class="text-2xl font-bold mb-6">Tous les utilisateurs</h1>
+  <form phx-change="search" class="mb-4">
+    <input
+      type="text"
+      name="email"
+      value={@email || ""}
+      placeholder="Rechercher par email..."
+      class="input input-bordered w-full max-w-xs"
+    />
+  </form>
+  <div class="overflow-x-auto">
+    <table class="table table-zebra w-full">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Nom</th>
+          <th>Role</th>
+          <th>Group</th>
+          <th>BDE Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= for user <- @users do %>
+          <tr>
+            <td>{user.id}</td>
+            <td>{user.email}</td>
+            <td>{user.name}</td>
+            <td>{user.role}</td>
+            <td>{user.group}</td>
+            <td>{user.bde_role}</td>
+            <td class="flex gap-2">
+              <% first_staff_id = Enum.find(@users, &(&1.role == :staff)) |> Map.get(:id) %>
+              <button
+                phx-click="delete"
+                phx-value-id={user.id}
+                class={"btn btn-error btn-xs " <> if user.id == first_staff_id, do: "opacity-50 cursor-not-allowed", else: ""}
+                disabled={user.id == first_staff_id}
+              >
+                Supprimer
+              </button>
+              <a
+                href={"/admin/users/#{user.id}/edit"}
+                class={"btn btn-primary btn-xs " <> if user.id == first_staff_id, do: "opacity-50 cursor-not-allowed", else: ""}
+                aria-disabled={user.id == first_staff_id}
+                tabindex={user.id == first_staff_id && -1}
+                onclick={user.id == first_staff_id && "return false;"}
+              >
+                Modifier
+              </a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="user-modal"
+    show
+    on_cancel={JS.patch(~p"/admin/users/all")}
+  >
+    <.live_component
+      module={EpinardWeb.AdminLive.User.FormComponent}
+      id={@user.id || :new}
+      title={@page_title}
+      action={@live_action}
+      user={@user}
+      scope={@scope}
+    />
+  </.modal>
+</div>

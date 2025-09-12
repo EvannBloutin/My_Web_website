@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang={Gettext.get_locale()} class="[scrollbar-gutter:stable]" data-theme="epinard">
+  <head>
+    <meta
+      name="version"
+      content={
+        Enum.join(
+          [
+            Application.spec(:epinard, :vsn),
+            Application.get_env(:epinard, :hash)
+          ],
+          "-"
+        )
+      }
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="BDE EPITECH NANTES SITE" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title suffix=" - Epinard">
+      {assigns[:page_title] || "Epinard"}
+    </.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {Application.get_env(:live_debugger, :live_debugger_tags)}
+  </head>
+  <body class="antialiased bg-base-100 epinard-web">
+    {@inner_content}
+  </body>
+</html>
