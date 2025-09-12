@@ -39,6 +39,7 @@ defmodule Epinard.MixProject do
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.10"},
       {:ecto_sqlite3, ">= 0.0.0"},
+      {:postgrex, ">= 0.0.0"},
       {:typed_ecto_schema, "~> 0.4.1"},
       {:ecto_soft_delete, "~> 2.0"},
 

@@ -21,10 +21,5 @@ config :sentry,
   enable_source_code_context: true,
   root_source_code_paths: [File.cwd!()]
 
-config :epinard, Epinard.Repo,
-  database: System.get_env("SQLITE_DB_PATH") || Path.expand("../epinard_prod.sqlite3", __DIR__),
-  adapter: Ecto.Adapters.SQLite3,
-  pool_size: 5
-
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
