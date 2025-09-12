@@ -1,0 +1,60 @@
+<div class="p-8 max-w-7xl mx-auto mt-20">
+  <div class="flex justify-between items-center mb-8">
+    <div class="flex gap-3">
+      <.link navigate={~p"/admin/events/new"}>
+        <button class="btn btn-primary gap-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 4v16m8-8H4"
+            />
+          </svg>
+          Ajouter un événement
+        </button>
+      </.link>
+      <.link navigate={~p"/admin/events"}>
+        <button class="btn btn-outline gap-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 10h16M4 14h16M4 18h16"
+            />
+          </svg>
+          Voir tous les événements
+        </button>
+      </.link>
+    </div>
+  </div>
+
+  <.live_component
+    module={EpinardWeb.CalendarComponent}
+    id="admin-calendar"
+    events={@events}
+    filtered_events={@filtered_events}
+    current_date={@current_date}
+    view={@view}
+    search_query={@search_query}
+    is_admin={true}
+    show_search={true}
+    container_class="bg-white rounded-lg shadow-lg p-6"
+    calendar_height={550}
+    month_cell_height={80}
+    hour_interval={2}
+  />
+</div>

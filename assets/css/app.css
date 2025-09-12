@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+@plugin "../js/tailwind_heroicons.js";
+@plugin "../js/tailwind_phoenix_variants.js";
+
+@plugin "daisyui" {
+  themes: epinard --default;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@plugin "daisyui/theme" {
+  name: "epinard";
+  default: true; /* set as default */
+  prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
+  color-scheme: light; /* color of browser-provided UI */
+
+  /* Base colors */
+  --color-base-100: oklch(1 0 0); /* #FFFFFF - white */
+  --color-base-200: oklch(0.9612 0 0); /* light gray */
+  --color-base-300: oklch(0.9 0 0); /* medium light gray */
+  --color-base-content: oklch(0.2 0 0); /* dark text */
+
+  /* Primary colors - your dark blue #192658 */
+  --color-primary: oklch(0.22 0.09 269);
+  --color-primary-content: oklch(0.98 0.01 240); /* light text on primary */
+
+  /* Secondary colors - your teal #00c6c3 */
+  --color-secondary: oklch(0.72 0.15 185);
+  --color-secondary-content: oklch(0.98 0.01 185); /* light text on secondary */
+
+  /* Accent colors - your yellow #fbe919 */
+  --color-accent: oklch(0.90 0.19 85);
+  --color-accent-content: oklch(0.2 0.05 85); /* dark text on accent */
+
+  /* Neutral colors - your black #000000 */
+  --color-neutral: oklch(0 0 0);
+  --color-neutral-content: oklch(0.98 0.01 240); /* light text on neutral */
+
+  /* Info colors - your blue #006b9f */
+  --color-info: oklch(0.45 0.12 235);
+  --color-info-content: oklch(0.98 0.01 235); /* light text on info */
+
+  /* Success colors - your green #16a085 */
+  --color-success: oklch(0.55 0.15 165);
+  --color-success-content: oklch(0.98 0.01 165); /* light text on success */
+
+  /* Warning colors - your orange #ff5f00 */
+  --color-warning: oklch(0.67 0.18 45);
+  --color-warning-content: oklch(0.2 0.05 45); /* dark text on warning */
+
+  /* Error colors - your dark red #9b0000 */
+  --color-error: oklch(0.35 0.15 25);
+  --color-error-content: oklch(0.98 0.01 25); /* light text on error */
+
+  /* PDF colors - your yellow #f5ea40*/
+  --color-pdf: oklch(0.9181 0.178 105.59); /* same as accent */
+
+  /* Border radius settings */
+  --radius-selector: 1rem; /* for selectors like checkboxes, radios */
+  --radius-field: 0.25rem; /* for inputs, textareas */
+  --radius-box: 0.5rem; /* for cards, modals, etc. */
+
+  /* Base sizes */
+  --size-selector: 0.25rem; /* base size for selectors */
+  --size-field: 0.25rem; /* base size for form fields */
+
+  /* Border size */
+  --border: 1px; /* global border width */
+
+  /* Effects (new in DaisyUI v5) */
+  --depth: 1; /* subtle depth effect for components */
+  --noise: 0; /* noise texture effect (0 = disabled) */
+}
+
+@layer base {
+  .team-toggle-modern {
+    position: relative;
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 9999px;
+    padding: 4px 8px;
+    width: 220px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .team-radio-modern {
+    display: none;
+  }
+  .team-label-modern {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.2s;
+    border-radius: 9999px;
+    position: relative;
+  }
+  #tab-bde:checked + .team-label-modern {
+    color: #fff;
+  }
+  #tab-lnb:checked + .team-label-modern {
+    color: #fff;
+  }
+  .team-indicator-modern {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 8px);
+    height: calc(100% - 8px);
+    background: linear-gradient(90deg, #0094D6 60%, #192658 100%);
+    border-radius: 9999px;
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    z-index: 1;
+  }
+
+  .partnerships-carousel-container {
+    position: relative;
+  }
+  
+  .partnerships-track {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+  
+  .partnership-slide {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .indicator-dot {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  .indicator-dot.scale-75 {
+    transform: scale(0.75);
+  }
+
+  .indicator-dot.scale-90 {
+    transform: scale(0.9);
+  }
+
+  .indicator-dot.scale-100 {
+    transform: scale(1.0);
+  }
+
+  .indicator-dot.opacity-30 {
+    opacity: 0.3;
+  }
+
+  .indicator-dot.opacity-60 {
+    opacity: 0.6;
+  }
+
+  .indicator-dot.opacity-100 {
+    opacity: 1.0;
+  }
+
+@keyframes fadeOutLeft {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.5);
+    }
+}
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes highlightCenter {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.animate-fade-out-left {
+    animation: fadeOutLeft 0.5s ease-in-out forwards;
+}
+
+.animate-fade-in-right {
+    animation: fadeInRight 0.5s ease-in-out forwards;
+}
+
+.animate-highlight-center {
+    animation: highlightCenter 0.3s ease-in-out;
+}
+
+.indicator-dot {
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    background-color: rgb(156, 163, 175) !important;
+    position: relative;
+}
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-6 {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-8 {
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,64 @@
+<div class="container mx-auto py-8 mt-20">
+  <h1 class="text-4xl font-extrabold mb-10 text-center text-gradient bg-gradient-to-r from-[#0094D6] via-[#192658] to-[#25356b] bg-clip-text text-transparent">
+    L'équipe Epinard
+  </h1>
+  <div id="team-switcher" class="flex justify-center mb-10" phx-hook="TeamSwitcher">
+    <div class="team-toggle-modern">
+      <input type="radio" name="team_tabs" id="tab-bde" checked class="team-radio-modern" />
+      <label for="tab-bde" class="team-label-modern">BDE</label>
+      <input type="radio" name="team_tabs" id="tab-lnb" class="team-radio-modern" />
+      <label for="tab-lnb" class="team-label-modern">LNB</label>
+      <span class="team-indicator-modern"></span>
+    </div>
+  </div>
+  <div id="bde-content" class="tab-content-team">
+    <h2 class="text-2xl font-semibold mb-4 text-[#0094D6] flex items-center gap-2">
+      <span class="inline-block w-2 h-8 bg-[#0094D6] rounded-full"></span> Membres du BDE
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <%= for user <- @bde do %>
+        <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-xl border border-[#0094D6]/20">
+          <div class="w-24 h-24 mb-4 relative">
+            <img
+              src={user.avatar_url || @avatar_base}
+              alt="Photo de profil"
+              class="w-full h-full rounded-full object-cover border-4 border-[#0094D6] shadow-lg"
+            />
+            <span class="absolute bottom-0 right-0 bg-[#0094D6] text-white text-xs px-2 py-1 rounded-full shadow">
+              BDE
+            </span>
+          </div>
+          <div class="text-lg font-bold text-gray-800 mb-1">{user.name}</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-[#e3eafc] text-[#0094D6] text-xs font-semibold mb-2 shadow">
+            {user.bde_role}
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div id="lnb-content" class="tab-content-team hidden">
+    <h2 class="text-2xl font-semibold mb-4 text-[#192658] flex items-center gap-2">
+      <span class="inline-block w-2 h-8 bg-[#192658] rounded-full"></span> Membres de la LNB
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <%= for user <- @lnb do %>
+        <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-xl border border-[#192658]/20">
+          <div class="w-24 h-24 mb-4 relative">
+            <img
+              src={user.avatar_url || @avatar_base}
+              alt="Photo de profil"
+              class="w-full h-full rounded-full object-cover border-4 border-[#192658] shadow-lg"
+            />
+            <span class="absolute bottom-0 right-0 bg-[#192658] text-white text-xs px-2 py-1 rounded-full shadow">
+              LNB
+            </span>
+          </div>
+          <div class="text-lg font-bold text-gray-800 mb-1">{user.name}</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-[#e3eafc] text-[#192658] text-xs font-semibold mb-2 shadow">
+            {user.bde_role}
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

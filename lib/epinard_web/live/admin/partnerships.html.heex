@@ -1,0 +1,154 @@
+<div class="p-8">
+  <h1 class="text-2xl font-bold mb-6">Partenaires</h1>
+  <.link class="mb-6" patch={~p"/admin/partnerships/new"}>
+    <.button>Créer un partenaire</.button>
+  </.link>
+  <div class="mt-10 bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y-4 divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Logo
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Nom
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Description
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Site web
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Code promo
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-4 text-left text-sm font-semibold text-gray-900 uppercase tracking-wider"
+            >
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y-4 divide-gray-200">
+          <%= for partnership <- @partnerships do %>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-6 whitespace-nowrap">
+                <%= if partnership.logo_url do %>
+                  <img
+                    src={partnership.logo_url}
+                    alt={partnership.name}
+                    class="h-12 w-12 object-contain rounded-lg border border-gray-200"
+                  />
+                <% else %>
+                  <div class="h-12 w-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <.icon name="hero-photo" class="h-6 w-6 text-gray-400" />
+                  </div>
+                <% end %>
+              </td>
+              <td class="px-6 py-6 whitespace-nowrap">
+                <div class="text-sm font-semibold text-gray-900">{partnership.name}</div>
+              </td>
+              <td class="px-6 py-6">
+                <div class="text-sm text-gray-700 max-w-xs">
+                  <p class="line-clamp-3">{partnership.description}</p>
+                </div>
+              </td>
+              <td class="px-6 py-6 whitespace-nowrap">
+                <a
+                  href={partnership.website_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-600 hover:text-blue-700 text-sm font-medium inline-flex items-center gap-1"
+                >
+                  Visiter <.icon name="hero-arrow-top-right-on-square" class="w-3 h-3" />
+                </a>
+              </td>
+              <td class="px-6 py-6 whitespace-nowrap">
+                <%= if partnership.promo_code do %>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                    <.icon name="hero-check-circle" class="w-3 h-3 mr-1" />
+                    {partnership.promo_code}
+                  </span>
+                <% else %>
+                  <span class="text-gray-400 text-sm">Aucun</span>
+                <% end %>
+              </td>
+              <td class="px-6 py-6 whitespace-nowrap text-sm font-medium">
+                <div class="flex items-center gap-3">
+                  <.link patch={~p"/admin/partnerships/#{partnership.id}/edit"}>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs py-2 px-3 rounded-full transition-colors inline-flex items-center gap-1">
+                      <.icon name="hero-pencil" class="w-3 h-3" /> Modifier
+                    </button>
+                  </.link>
+                  <button
+                    phx-click="delete"
+                    phx-value-id={partnership.id}
+                    class="bg-red-600 hover:bg-red-700 text-white font-medium text-xs py-2 px-3 rounded-full transition-colors inline-flex items-center gap-1"
+                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce partenaire ?')"
+                  >
+                    <.icon name="hero-trash" class="w-3 h-3" /> Supprimer
+                  </button>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= if @partnerships == [] do %>
+      <div class="text-center py-16">
+        <div class="mx-auto w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+          <svg
+            class="w-10 h-10 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+            >
+            </path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Aucun partenaire</h3>
+        <p class="text-gray-500">Créez votre premier partenaire pour commencer.</p>
+      </div>
+    <% end %>
+  </div>
+
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="partnership-modal"
+    show
+    on_cancel={JS.patch(~p"/admin/partnerships")}
+  >
+    <.live_component
+      module={EpinardWeb.AdminLive.Partnerships.FormComponent}
+      id={(@partnership && @partnership.id) || :new}
+      action={@live_action}
+      partnership={@partnership}
+      patch={~p"/admin/partnerships"}
+    />
+  </.modal>
+</div>
