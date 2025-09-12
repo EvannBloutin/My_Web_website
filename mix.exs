@@ -123,7 +123,6 @@ defmodule Epinard.MixProject do
       "assets.build": ["tailwind epinard", "esbuild epinard"],
       "assets.deploy": [
         "tailwind epinard --minify",
-        "tailwind storybook --minify",
         "esbuild epinard --minify",
         "phx.digest"
       ],
